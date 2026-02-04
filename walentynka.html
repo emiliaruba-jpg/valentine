@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 Walentynka 💘</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+    overflow: hidden;
+    color: #5a0033;
+}
+
+/* ✨ migoczące serduszka */
+.sparkles span {
+    position: absolute;
+    font-size: 20px;
+    animation: float 3s linear infinite;
+    opacity: 0.9;
+}
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); }
+    100% { transform: translateY(-10vh) scale(1.2); }
+}
+
+/* 💖 rogi */
+.corner {
+    position: fixed;
+    font-size: 26px;
+}
+.tl { top: 12px; left: 12px; }
+.tr { top: 12px; right: 12px; }
+.bl { bottom: 12px; left: 12px; }
+.br { bottom: 12px; right: 12px; }
+
+.screen {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+.active { display: flex; }
+
+/* --- PIN --- */
+.photo {
+    width: 100%;
+    height: 40%;
+    background-image: url("https://t3.ftcdn.net/jpg/09/14/87/94/360_F_914879409_cGgrPTGKDD00KLfGQOJMPDoquJ6hFI2a.jpg");
+    background-size: cover;
+    background-position: center;
+}
+.lock {
+    padding: 20px;
+}
+.pinpad {
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+    gap: 10px;
+    justify-content: center;
+}
+.pinpad button {
+    font-size: 22px;
+    padding: 15px;
+    border-radius: 15px;
+    border: none;
+    background: #ff69b4;
+    color: white;
+}
+.pin-display {
+    font-size: 28px;
+    letter-spacing: 10px;
+    margin: 10px;
+}
+
+/* --- QUESTION --- */
+.buttons {
+    position: relative;
+    width: 280px;
+    height: 120px;
+}
+button {
+    cursor: pointer;
+}
+.yes, .no {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 20px;
+    border: none;
+}
+.yes {
+    background: #ff4d88;
+    color: white;
+}
+.no {
+    background: #ccc;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+/* --- LETTER --- */
+.letter {
+    padding: 30px;
+    font-size: 20px;
+    animation: fade 2s;
+}
+@keyframes fade {
+    from {opacity:0}
+    to {opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✨ SPARKLES -->
+<div class="sparkles">
+  <span style="left:10%">💖</span><span style="left:30%">✨</span>
+  <span style="left:50%">💘</span><span style="left:70%">🐱</span>
+  <span style="left:90%">💞</span>
+</div>
+
+<!-- 💖 CORNERS -->
+<div class="corner tl">💗</div>
+<div class="corner tr">🐾</div>
+<div class="corner bl">💝</div>
+<div class="corner br">🐱</div>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+    <div class="photo"></div>
+    <div class="lock">
+        <h2>🔐 Only for my Misiek Pysiek</h2>
+        <h3>(Data naszej rocznicy dzień miesiąc)</h3>
+
+        <div class="pin-display" id="display">____</div>
+        <div class="pinpad">
+            <button onclick="press(1)">1</button><button onclick="press(2)">2</button><button onclick="press(3)">3</button>
+            <button onclick="press(4)">4</button><button onclick="press(5)">5</button><button onclick="press(6)">6</button>
+            <button onclick="press(7)">7</button><button onclick="press(8)">8</button><button onclick="press(9)">9</button>
+            <button onclick="press(0)">0</button>
+        </div>
+        <p id="error"></p>
+    </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+    <img src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyaDd4cWY0aHdtcjR0czkybnoxb3I5aml3OWdvNHZvZHpiZ3Q4dWpwayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/etepvqBtmHTeo/giphy.gif" width="320">
+        <h1>Will you be my valentine? 💘</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="yes()">TAK</button>
+        <button class="no" id="noBtn">NIE</button>
+    </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen letter" id="s3">
+     <img src="https://www.gif-vif.com/trending/dance-heart-i-love-you-amor-tgif-transparent-kitty-love-you-friday-vibes-sticker-love-cat-i-love-friday-vibes.gif" width="300">
+    <h1>💖 UDAŁO SIĘ 💖</h1>
+    <p>
+        Kochanie moje!!! <br><br>
+        Oficjalnie jesteś moją walentynką!
+        Dziękuję, że jesteś moim światem,
+        moim spokojem i moim szczęściem.
+        Kocham Cię najmocniej na świecie 💌🐱
+    </p>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="100">
+    </div>
+
+<script>
+let pin="", correct="1712";
+
+function press(n){
+    if(pin.length<4){
+        pin+=n;
+        display.textContent=pin.padEnd(4,"_");
+    }
+    if(pin.length===4){
+        if(pin===correct){
+            s1.classList.remove("active");
+            s2.classList.add("active");
+        } else {
+            error.textContent="❌ Oj chyba nie jesteś moim chłopakiem...";
+            pin=""; display.textContent="____";
+        }
+    }
+}
+
+/* 🖱 PC: ucieka */
+noBtn.addEventListener("mouseover", ()=>{
+    noBtn.style.left=Math.random()*600+"px";
+    noBtn.style.top=Math.random()*200+"px";
+});
+
+/* 📱 mobile: znika */
+noBtn.addEventListener("click", ()=>{
+    noBtn.remove();
+    let newYes=document.createElement("button");
+    newYes.className="yes";
+    newYes.textContent="TAK";
+    newYes.onclick=yes;
+    document.querySelector(".buttons").appendChild(newYes);
+});
+
+function yes(){
+    s2.classList.remove("active");
+    s3.classList.add("active");
+}
+</script>
+
+</body>
+</html>
